@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>OJT TRACKER · Login System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #31101a 0%, #4c2276 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            max-width: 400px;
+            width: 100%;
+            background: rgba(235, 239, 239, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 36px;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(44, 42, 43, 0.8);
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #101112;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: #372954;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid #94979c;
+            border-radius: 60px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-hint {
+            color: #01070f;
+            font-size: 0.rem;
+        }
+
+        /* Main App Styles */
+        .tracker-card {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.4);
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: none;
+        }
+
+        /* User Header */
+        .user-header {
+            background: linear-gradient(135deg, #3d1f22 0%, #764ba2 100%);
+            border-radius: 60px;
+            padding: 1rem 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(26, 125, 206, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-welcome {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .user-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .logout-btn {
+            background: rgba(30, 8, 86, 0.329);
+            border: 2px solid white;
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .logout-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Header with progress */
+        .header-progress {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            font-weight: 700;
+            margin: 0;
+            color: #060708;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .target-badge {
+            background: #01343a;
+            color: white;
+            font-size: clamp(0.9rem, 4vw, 1.2rem);
+            font-weight: 600;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            background: white;
+            border-radius: 40px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .progress-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .progress-label {
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .progress-numbers {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 25px;
+            background: #e2e8f0;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 30px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Profile section - Mobile Friendly */
+        .profile-section {
+            background: #f7fafc;
+            border-radius: 40px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .profile-fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .field label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #4a5568;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+        }
+
+        .field input {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 0.8rem 1.2rem;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .field input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        /* PERFECT BUTTON SIZES - Responsive */
+        .quick-punch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .punch-btn {
+            border: none;
+            font-weight: 700;
+            padding: 1.2rem 1rem;
+            border-radius: 60px;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            min-height: 70px;
+            /* Perfect size for both phone and PC */
+            width: 100%;
+        }
+
+        .punch-in {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .punch-out {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+        }
+
+        .punch-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Lunch settings */
+        .settings-panel {
+            background: #f7fafc;
+            border-radius: 40px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .lunch-toggle {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .lunch-toggle label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            border: 2px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+        .lunch-time {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .time-input-small {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .time-input-small input {
+            width: 80px;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .time-input-small input:focus {
+            outline: none;
+        }
+
+        /* Manual add */
+        .manual-section {
+            background: #f7fafc;
+            border-radius: 40px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid #e2e8f0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .manual-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .manual-field label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #4a5568;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+        }
+
+        .manual-field input {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            min-height: 54px;
+            transition: all 0.2s;
+        }
+
+        .btn-add:active {
+            transform: scale(0.95);
+        }
+
+        /* Summary cards - Mobile friendly */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 30px;
+            padding: 1.2rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .stat-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #718096;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            font-size: clamp(1.3rem, 5vw, 2rem);
+            font-weight: 700;
+            color: #2d3748;
+            line-height: 1.2;
+        }
+
+        .stat-value small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #a0aec0;
+        }
+
+        /* Table - Scrollable on mobile */
+        .table-wrapper {
+            background: white;
+            border-radius: 30px;
+            overflow-x: auto;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 800px;
+        }
+
+        th {
+            background: #f7fafc;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+        }
+
+        .delete-btn {
+            background: #fff5f5;
+            border: 1px solid #fc8181;
+            color: #c53030;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:active {
+            background: #fc8181;
+            color: white;
+        }
+
+        /* Action buttons */
+        .action-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: 2px dashed #cbd5e0;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            color: #4a5568;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .clear-btn:active {
+            background: #e2e8f0;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* User name display in header */
+        #loggedInUserName {
+            font-weight: 700;
+            color: #667eea;
+            background: #f7fafc;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginPage">
+        <div class="login-title"> OJT TRACKER</div>
+        <div class="login-subtitle">Sign in to access your dashboard</div>
+        
+        <input type="text" class="login-input" id="loginName" placeholder="Enter your full name" value="" required>
+        <input type="text" class="login-input" id="loginCompany" placeholder="Enter company name" value="" required>
+        <input type="number" class="login-input" id="loginTarget" placeholder="Target hours (e.g., 500)" value="" min="1">
+        
+        <button class="login-btn" id="loginBtn">SIGN IN</button>
+        <div class="login-hint">Your data will be saved privately on this device!</div>
+    </div>
+
+    <!-- MAIN TRACKER APP -->
+    <div class="tracker-card" id="mainApp">
+        <!-- User Header with Name -->
+        <div class="user-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">👤</div>
+                <div class="user-details">
+                    <span class="user-welcome">Welcome back,</span>
+                    <span class="user-name" id="userDisplayName"></span>
+                </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">SIGN OUT</button>
+        </div>
+
+        <!-- Header with target badge -->
+        <div class="header-progress">
+            <h1>
+                <span> OJT Tracker</span>
+                <span class="target-badge" id="companyDisplay"></span>
+            </h1>
+            <div id="loggedInUserName"></div>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-stats">
+                <span class="progress-label">🎯 TARGET PROGRESS</span>
+                <span class="progress-numbers" id="progressNumbers">0 / 500 <small>hrs</small></span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+            <div class="remaining-days" id="remainingInfo">500 hours remaining</div>
+        </div>
+
+        <!-- EDITABLE PROFILE SECTION -->
+        <div class="profile-section">
+            <div class="profile-fields">
+                <div class="field">
+                    <label>🏢 COMPANY NAME</label>
+                    <input type="text" id="companyNameInput" value="" placeholder="Company name">
+                </div>
+                <div class="field">
+                    <label>👤 INTERN NAME</label>
+                    <input type="text" id="internNameInput" value="" placeholder="Your name">
+                </div>
+                <div class="field">
+                    <label>🎯 TARGET HOURS</label>
+                    <input type="number" id="targetHoursInput" value="500" min="1" max="9999" step="1">
+                </div>
+            </div>
+            
+            <!-- PERFECTLY SIZED BUTTONS -->
+            <div class="quick-punch">
+                <button class="punch-btn punch-in" id="quickTimeInBtn">TIME IN</button>
+                <button class="punch-btn punch-out" id="quickTimeOutBtn">TIME OUT</button>
+            </div>
+        </div>
+
+        <!-- LUNCH BREAK SETTINGS -->
+        <div class="settings-panel">
+            <div class="lunch-toggle">
+                <label>
+                    <input type="checkbox" id="includeLunchCheckbox" checked> 🍱 Deduct lunch
+                </label>
+            </div>
+            <div class="lunch-time">
+                <div class="time-input-small">
+                    <span>from</span>
+                    <input type="time" id="lunchStartInput" value="12:00">
+                </div>
+                <div class="time-input-small">
+                    <span>to</span>
+                    <input type="time" id="lunchEndInput" value="13:00">
+                </div>
+            </div>
+            <div id="lunchDurationDisplay" style="color:#4a5568;">1 hour lunch</div>
+        </div>
+
+        <!-- MANUAL ADD SECTION -->
+        <div class="manual-section">
+            <div class="manual-field">
+                <label>📅 DATE</label>
+                <input type="date" id="manualDate">
+            </div>
+            <div class="manual-field">
+                <label>⏰ TIME IN</label>
+                <input type="time" id="manualTimeIn" value="08:00">
+            </div>
+            <div class="manual-field">
+                <label>⌛ TIME OUT</label>
+                <input type="time" id="manualTimeOut" value="17:00">
+            </div>
+            <button class="btn-add" id="manualAddBtn">+ ADD</button>
+        </div>
+
+        <!-- SUMMARY STATS CARDS -->
+        <div class="summary-cards">
+            <div class="stat-card">
+                <div class="stat-title">Completed</div>
+                <div class="stat-value" id="totalCompletedDisplay">0.00 <small>hrs</small></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Remaining</div>
+                <div class="stat-value" id="remainingDisplay">500 <small>hrs</small></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Entries</div>
+                <div class="stat-value" id="entriesCountDisplay">0</div>
+            </div>
+        </div>
+
+        <!-- RECORDS TABLE -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Intern</th>
+                        <th>Date</th>
+                        <th>Time in</th>
+                        <th>Time out</th>
+                        <th>Lunch</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="empty-row"><td colspan="8">⏳ No records yet. Click TIME IN to start.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-bar">
+            <button class="clear-btn" id="clearAllBtn">Clear all records</button>
+            <button class="clear-btn" id="resetTargetBtn">Reset to 500</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // User session management
+            let currentUser = null;
+            let records = [];
+            const STORAGE_KEY_PREFIX = 'ojt_user_';
+            
+            // DOM Elements
+            const loginPage = document.getElementById('loginPage');
+            const mainApp = document.getElementById('mainApp');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const loginName = document.getElementById('loginName');
+            const loginCompany = document.getElementById('loginCompany');
+            const loginTarget = document.getElementById('loginTarget');
+            const userDisplayName = document.getElementById('userDisplayName');
+            const userAvatar = document.getElementById('userAvatar');
+            
+            // Main app elements
+            const companyInput = document.getElementById('companyNameInput');
+            const internInput = document.getElementById('internNameInput');
+            const targetInput = document.getElementById('targetHoursInput');
+            const includeLunchCheck = document.getElementById('includeLunchCheckbox');
+            const lunchStartInput = document.getElementById('lunchStartInput');
+            const lunchEndInput = document.getElementById('lunchEndInput');
+            const manualDate = document.getElementById('manualDate');
+            const manualTimeIn = document.getElementById('manualTimeIn');
+            const manualTimeOut = document.getElementById('manualTimeOut');
+            const tableBody = document.getElementById('tableBody');
+            const totalCompletedDisplay = document.getElementById('totalCompletedDisplay');
+            const remainingDisplay = document.getElementById('remainingDisplay');
+            const entriesCountDisplay = document.getElementById('entriesCountDisplay');
+            const progressNumbers = document.getElementById('progressNumbers');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const remainingInfo = document.getElementById('remainingInfo');
+            const companyDisplay = document.getElementById('companyDisplay');
+
+            // Check if user is already logged in
+            function checkSavedSession() {
+                const savedUser = localStorage.getItem('currentUser');
+                if (savedUser) {
+                    try {
+                        const user = JSON.parse(savedUser);
+                        currentUser = user;
+                        loginUser(user);
+                    } catch (e) {
+                        console.log('No saved session');
+                    }
+                }
+            }
+
+            // Login user
+            function loginUser(user) {
+                currentUser = user;
+                
+                // Update UI
+                userDisplayName.textContent = user.name;
+                userAvatar.textContent = user.name.charAt(0);
+                
+                // Set input values
+                companyInput.value = user.company;
+                internInput.value = user.name;
+                targetInput.value = user.target;
+                
+                // Load user's records
+                loadUserRecords();
+                
+                // Show main app, hide login
+                loginPage.style.display = 'none';
+                mainApp.style.display = 'block';
+                
+                // Save session
+                localStorage.setItem('currentUser', JSON.stringify(user));
+            }
+
+            // Load user-specific records
+            function loadUserRecords() {
+                if (!currentUser) return;
+                
+                const userKey = STORAGE_KEY_PREFIX + currentUser.username;
+                try {
+                    const stored = localStorage.getItem(userKey);
+                    if (stored) {
+                        records = JSON.parse(stored);
+                    } else {
+                        records = [];
+                    }
+                } catch (e) {
+                    records = [];
+                }
+                
+                // Ensure all records have required fields
+                records = records.map(r => {
+                    if (!r.id) r.id = 'rec_' + Date.now() + '_' + Math.random();
+                    if (r.includeLunch === undefined) r.includeLunch = true;
+                    if (!r.lunchStart) r.lunchStart = '12:00';
+                    if (!r.lunchEnd) r.lunchEnd = '13:00';
+                    if (!r.company) r.company = companyInput.value;
+                    if (!r.intern) r.intern = internInput.value;
+                    return r;
+                });
+                
+                renderTable();
+                updateDisplay();
+            }
+
+            // Save user records
+            function saveRecords() {
+                if (!currentUser) return;
+                const userKey = STORAGE_KEY_PREFIX + currentUser.username;
+                localStorage.setItem(userKey, JSON.stringify(records));
+            }
+
+            // Login button handler
+            loginBtn.addEventListener('click', () => {
+                const name = loginName.value.trim();
+                const company = loginCompany.value.trim();
+                const target = parseInt(loginTarget.value) || 500;
+                
+                if (!name || !company) {
+                    alert('Please enter your name and company');
+                    return;
+                }
+                
+                // Create username from name (lowercase, no spaces)
+                const username = name.toLowerCase().replace(/\s+/g, '_');
+                
+                const user = {
+                    name: name,
+                    company: company,
+                    target: target,
+                    username: username,
+                    loginTime: new Date().toISOString()
+                };
+                
+                loginUser(user);
+            });
+
+            // Logout button handler
+            logoutBtn.addEventListener('click', () => {
+                if (confirm('Sign out?')) {
+                    currentUser = null;
+                    records = [];
+                    localStorage.removeItem('currentUser');
+                    loginPage.style.display = 'block';
+                    mainApp.style.display = 'none';
+                    
+                    // Clear login fields
+                    loginName.value = '';
+                    loginCompany.value = '';
+                    loginTarget.value = '500';
+                }
+            });
+
+            // Helper functions
+            function getTodayDateString() {
+                const d = new Date();
+                return d.getFullYear() + '-' + 
+                       String(d.getMonth() + 1).padStart(2, '0') + '-' + 
+                       String(d.getDate()).padStart(2, '0');
+            }
+
+            function getCurrentTimeString() {
+                const d = new Date();
+                return String(d.getHours()).padStart(2, '0') + ':' + 
+                       String(d.getMinutes()).padStart(2, '0');
+            }
+
+            function toMinutes(t) {
+                if (!t) return 0;
+                const p = t.split(':');
+                return parseInt(p[0]) * 60 + parseInt(p[1]);
+            }
+
+            function computeHoursWithLunch(timeIn, timeOut, includeLunch, lunchStart, lunchEnd) {
+                if (!timeIn || !timeOut) return 0;
+                
+                let start = toMinutes(timeIn);
+                let end = toMinutes(timeOut);
+                
+                if (isNaN(start) || isNaN(end)) return 0;
+                if (end < start) end += 24 * 60;
+                
+                let totalMinutes = end - start;
+                
+                if (includeLunch && lunchStart && lunchEnd) {
+                    const lunchStartMin = toMinutes(lunchStart);
+                    const lunchEndMin = toMinutes(lunchEnd);
+                    
+                    if (lunchEndMin > lunchStartMin && lunchStartMin < end && lunchEndMin > start) {
+                        const overlapStart = Math.max(start, lunchStartMin);
+                        const overlapEnd = Math.min(end, lunchEndMin);
+                        if (overlapEnd > overlapStart) {
+                            totalMinutes -= (overlapEnd - overlapStart);
+                        }
+                    }
+                }
+                
+                return Math.round((totalMinutes / 60) * 100) / 100;
+            }
+
+            function updateDisplay() {
+                if (!currentUser) return;
+                
+                let targetHours = parseFloat(targetInput.value) || currentUser.target;
+                if (targetHours < 1) targetHours = 500;
+                targetInput.value = targetHours;
+                
+                const totalCompleted = records.reduce((sum, r) => sum + (r.total || 0), 0);
+                const remaining = Math.max(0, targetHours - totalCompleted);
+                const percentComplete = targetHours > 0 ? (totalCompleted / targetHours) * 100 : 0;
+                
+                progressNumbers.innerHTML = `${totalCompleted.toFixed(2)} / ${targetHours} <small>hrs</small>`;
+                progressBarFill.style.width = Math.min(percentComplete, 100) + '%';
+                remainingInfo.innerHTML = `${remaining.toFixed(2)} hours remaining`;
+                
+                totalCompletedDisplay.innerHTML = totalCompleted.toFixed(2) + ' <small>hrs</small>';
+                remainingDisplay.innerHTML = remaining.toFixed(2) + ' <small>hrs</small>';
+                entriesCountDisplay.innerHTML = records.length;
+                
+                companyDisplay.textContent = companyInput.value || currentUser.company;
+                
+                const lunchStart = lunchStartInput.value;
+                const lunchEnd = lunchEndInput.value;
+                if (lunchStart && lunchEnd) {
+                    const lunchMins = toMinutes(lunchEnd) - toMinutes(lunchStart);
+                    if (lunchMins > 0) {
+                        document.getElementById('lunchDurationDisplay').innerHTML = 
+                            (lunchMins / 60).toFixed(1) + ' hour lunch';
+                    }
+                }
+            }
+
+            function renderTable() {
+                if (records.length === 0) {
+                    tableBody.innerHTML = '<tr class="empty-row"><td colspan="8">⏳ No records yet. Click TIME IN to start.</td></tr>';
+                    return;
+                }
+                
+                const sorted = [...records].sort((a, b) => (a.date > b.date ? -1 : 1));
+                
+                let html = '';
+                sorted.forEach(rec => {
+                    const lunchText = rec.includeLunch ? `${rec.lunchStart}-${rec.lunchEnd}` : 'No lunch';
+                    html += `<tr>
+                        <td>${rec.company || companyInput.value}</td>
+                        <td>${rec.intern || internInput.value}</td>
+                        <td>${rec.date}</td>
+                        <td>${rec.timeIn}</td>
+                        <td>${rec.timeOut || '—'}</td>
+                        <td>${lunchText}</td>
+                        <td><b>${rec.total ? rec.total.toFixed(2) : '0.00'}</b> hrs</td>
+                        <td><button class="delete-btn" data-id="${rec.id}">✕</button></td>
+                    </tr>`;
+                });
+                
+                tableBody.innerHTML = html;
+                
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.target.getAttribute('data-id');
+                        records = records.filter(r => r.id !== id);
+                        saveRecords();
+                        renderTable();
+                        updateDisplay();
+                    });
+                });
+            }
+
+            function addRecord(timeIn, timeOut, date, company, intern) {
+                if (!timeIn || !timeOut || !date) return;
+                
+                const includeLunch = includeLunchCheck.checked;
+                const lunchStart = lunchStartInput.value;
+                const lunchEnd = lunchEndInput.value;
+                
+                const total = computeHoursWithLunch(timeIn, timeOut, includeLunch, lunchStart, lunchEnd);
+                
+                const id = 'rec_' + Date.now() + '_' + Math.random().toString(36);
+                records.push({
+                    id,
+                    company: company || companyInput.value,
+                    intern: intern || internInput.value,
+                    date,
+                    timeIn,
+                    timeOut,
+                    includeLunch,
+                    lunchStart,
+                    lunchEnd,
+                    total
+                });
+                
+                saveRecords();
+                renderTable();
+                updateDisplay();
+            }
+
+            // Event Handlers
+            document.getElementById('quickTimeInBtn').addEventListener('click', () => {
+                const nowTime = getCurrentTimeString();
+                const today = getTodayDateString();
+                
+                const hasOpen = records.some(r => 
+                    r.company === companyInput.value && 
+                    r.intern === internInput.value && 
+                    r.date === today && 
+                    (!r.timeOut || r.timeOut === '')
+                );
+                
+                if (hasOpen) {
+                    if (!confirm('You have an open TIME IN for today. Create another?')) {
+                        return;
+                    }
+                }
+                
+                records.push({
+                    id: 'in_' + Date.now(),
+                    company: companyInput.value,
+                    intern: internInput.value,
+                    date: today,
+                    timeIn: nowTime,
+                    timeOut: '',
+                    includeLunch: includeLunchCheck.checked,
+                    lunchStart: lunchStartInput.value,
+                    lunchEnd: lunchEndInput.value,
+                    total: 0
+                });
+                
+                saveRecords();
+                renderTable();
+                updateDisplay();
+                alert(`⏺ Time in recorded at ${nowTime}`);
+            });
+
+            document.getElementById('quickTimeOutBtn').addEventListener('click', () => {
+                const today = getTodayDateString();
+                const nowTime = getCurrentTimeString();
+                
+                const openRecord = records.find(r => 
+                    r.company === companyInput.value && 
+                    r.intern === internInput.value && 
+                    r.date === today && 
+                    (!r.timeOut || r.timeOut === '')
+                );
+
+                if (!openRecord) {
+                    alert('No open TIME IN found for today. Use TIME IN first.');
+                    return;
+                }
+
+                openRecord.timeOut = nowTime;
+                openRecord.includeLunch = includeLunchCheck.checked;
+                openRecord.lunchStart = lunchStartInput.value;
+                openRecord.lunchEnd = lunchEndInput.value;
+                openRecord.total = computeHoursWithLunch(
+                    openRecord.timeIn, 
+                    nowTime, 
+                    openRecord.includeLunch, 
+                    openRecord.lunchStart, 
+                    openRecord.lunchEnd
+                );
+                
+                saveRecords();
+                renderTable();
+                updateDisplay();
+                alert(`⏏️ Time out recorded at ${nowTime} | Total: ${openRecord.total.toFixed(2)} hrs`);
+            });
+
+            document.getElementById('manualAddBtn').addEventListener('click', () => {
+                const date = manualDate.value;
+                const timeIn = manualTimeIn.value;
+                const timeOut = manualTimeOut.value;
+                
+                if (!date || !timeIn || !timeOut) {
+                    alert('Please fill date, time in, and time out');
+                    return;
+                }
+                
+                addRecord(timeIn, timeOut, date, companyInput.value, internInput.value);
+                alert('Manual record added!');
+            });
+
+            document.getElementById('clearAllBtn').addEventListener('click', () => {
+                if (records.length > 0 && confirm('Delete ALL records?')) {
+                    records = [];
+                    saveRecords();
+                    renderTable();
+                    updateDisplay();
+                }
+            });
+
+            document.getElementById('resetTargetBtn').addEventListener('click', () => {
+                targetInput.value = 500;
+                if (currentUser) {
+                    currentUser.target = 500;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                }
+                updateDisplay();
+            });
+
+            // Auto-save when inputs change
+            companyInput.addEventListener('input', () => {
+                if (currentUser) {
+                    currentUser.company = companyInput.value;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateDisplay();
+                }
+            });
+
+            internInput.addEventListener('input', () => {
+                if (currentUser) {
+                    currentUser.name = internInput.value;
+                    userDisplayName.textContent = internInput.value;
+                    userAvatar.textContent = internInput.value.charAt(0);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateDisplay();
+                }
+            });
+
+            targetInput.addEventListener('input', () => {
+                if (currentUser) {
+                    currentUser.target = parseInt(targetInput.value) || 500;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateDisplay();
+                }
+            });
+
+            includeLunchCheck.addEventListener('change', updateDisplay);
+            lunchStartInput.addEventListener('change', updateDisplay);
+            lunchEndInput.addEventListener('change', updateDisplay);
+
+            // Set default date
+            manualDate.value = getTodayDateString();
+
+            // Check for saved session
+            checkSavedSession();
+        })();
+    </script>
+</body>
+</html>
